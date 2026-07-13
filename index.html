@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Shih Tzu Drama Company — Luna & Coffee</title>
+<meta name="description" content="Luna & Coffee, two shih tzus with a lot of opinions, and the stuff they'd stake their reputation on.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #2B1B14;
+    --card: #FBF1E7;
+    --pink: #E8735F;
+    --gold: #C9A227;
+    --text-light: #FBF1E7;
+    --text-dark: #2B1B14;
+    --luna: #F3E6D8;
+    --coffee: #6B4226;
+    --line: rgba(251,241,231,0.18);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text-light);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    line-height:0.95;
+  }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead{
+    text-align:center;
+    padding:28px 20px 14px;
+    border-bottom:1px solid var(--line);
+  }
+  .masthead .kicker{
+    font-size:12px;
+    letter-spacing:3px;
+    color:var(--gold);
+    margin-bottom:6px;
+  }
+  .masthead h1{
+    font-size:clamp(30px, 7vw, 58px);
+    margin:0;
+  }
+  .masthead .sub{
+    font-size:13px;
+    letter-spacing:2px;
+    color:rgba(251,241,231,0.65);
+    margin-top:8px;
+  }
+
+  /* ---------- Ticker ---------- */
+  .ticker-wrap{
+    background:var(--pink);
+    color:var(--text-dark);
+    overflow:hidden;
+    white-space:nowrap;
+    border-bottom:1px solid var(--line);
+  }
+  .ticker{
+    display:inline-block;
+    padding:9px 0;
+    animation:scroll 26s linear infinite;
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:0.3px;
+  }
+  .ticker span{ margin:0 28px; }
+  @keyframes scroll{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    max-width:1000px;
+    margin:0 auto;
+    padding:56px 20px 40px;
+    text-align:center;
+  }
+  .stamp{
+    display:inline-block;
+    border:2px solid var(--gold);
+    color:var(--gold);
+    font-family:'Anton', sans-serif;
+    font-size:12px;
+    letter-spacing:3px;
+    padding:5px 14px;
+    border-radius:3px;
+    transform:rotate(-3deg);
+    margin-bottom:20px;
+  }
+  .hero h2{
+    font-size:clamp(26px, 5vw, 44px);
+    max-width:760px;
+    margin:0 auto 18px;
+  }
+  .hero p.lede{
+    max-width:560px;
+    margin:0 auto 34px;
+    color:rgba(251,241,231,0.78);
+    font-size:16px;
+    line-height:1.6;
+  }
+
+  .duo{
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    flex-wrap:wrap;
+    margin-bottom:36px;
+  }
+  .pup{
+    width:200px;
+  }
+  .pup-frame{
+    background:var(--card);
+    border-radius:14px;
+    padding:18px 18px 14px;
+    box-shadow:0 14px 30px rgba(0,0,0,0.35);
+    transform:rotate(-2deg);
+  }
+  .pup:nth-child(2) .pup-frame{ transform:rotate(2deg); }
+  .pup-name{
+    color:var(--text-dark);
+    font-family:'Anton', sans-serif;
+    font-size:18px;
+    text-align:center;
+    margin-top:10px;
+    letter-spacing:1px;
+  }
+  .pup-role{
+    color:var(--text-dark);
+    opacity:0.6;
+    text-align:center;
+    font-size:11px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-top:2px;
+  }
+
+  .ig-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--gold);
+    color:var(--text-dark);
+    font-weight:700;
+    padding:14px 28px;
+    border-radius:40px;
+    font-size:15px;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow:0 8px 20px rgba(201,162,39,0.25);
+  }
+  .ig-btn:hover{ transform:translateY(-2px); box-shadow:0 12px 26px rgba(201,162,39,0.35); }
+
+  /* ---------- Picks ---------- */
+  .picks{
+    max-width:1000px;
+    margin:0 auto;
+    padding:20px 20px 70px;
+  }
+  .section-head{
+    text-align:center;
+    margin-bottom:34px;
+  }
+  .section-head .kicker{
+    font-size:12px;
+    letter-spacing:3px;
+    color:var(--gold);
+    margin-bottom:8px;
+  }
+  .section-head h2{ font-size:clamp(24px,4vw,36px); margin:0; }
+  .section-head p{
+    color:rgba(251,241,231,0.65);
+    font-size:14px;
+    margin-top:10px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:20px;
+  }
+  .card{
+    background:var(--card);
+    color:var(--text-dark);
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:transform 0.15s ease;
+  }
+  .card:hover{ transform:translateY(-4px); }
+  .card-tag{
+    background:var(--pink);
+    color:var(--text-dark);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    padding:6px 12px;
+    display:inline-block;
+    margin:14px 14px 0;
+    border-radius:20px;
+    width:fit-content;
+  }
+  .card-body{ padding:12px 16px 18px; flex:1; display:flex; flex-direction:column; }
+  .card h3{
+    font-family:'Work Sans', sans-serif;
+    text-transform:none;
+    font-weight:700;
+    font-size:16px;
+    margin:6px 0 6px;
+  }
+  .card p{
+    font-size:13.5px;
+    color:rgba(43,27,20,0.72);
+    line-height:1.5;
+    margin:0 0 16px;
+    flex:1;
+  }
+  .card .buy{
+    align-self:flex-start;
+    background:var(--text-dark);
+    color:var(--text-light);
+    font-size:13px;
+    font-weight:600;
+    padding:9px 16px;
+    border-radius:6px;
+  }
+  .card .buy:hover{ background:var(--coffee); }
+
+  .disclosure-note{
+    text-align:center;
+    font-size:12px;
+    color:rgba(251,241,231,0.5);
+    margin-top:36px;
+    max-width:640px;
+    margin-left:auto;
+    margin-right:auto;
+    line-height:1.6;
+  }
+
+  /* ---------- CTA banner ---------- */
+  .cta-banner{
+    background:var(--pink);
+    color:var(--text-dark);
+    text-align:center;
+    padding:50px 20px;
+  }
+  .cta-banner h2{ font-size:clamp(22px,4vw,34px); margin:0 0 14px; }
+  .cta-banner p{ font-size:14px; margin:0 0 22px; opacity:0.8; }
+  .cta-banner .ig-btn{ background:var(--text-dark); color:var(--text-light); box-shadow:none; }
+
+  footer{
+    text-align:center;
+    padding:26px 20px 40px;
+    font-size:12px;
+    color:rgba(251,241,231,0.45);
+  }
+</style>
+</head>
+<body>
+
+  <div class="masthead">
+    <div class="kicker">Est. today &mdash; Two Dogs, Zero Chill</div>
+    <h1>The Shih Tzu<br>Drama Company</h1>
+    <div class="sub">STARRING LUNA &amp; COFFEE</div>
+  </div>
+
+  <div class="ticker-wrap" role="marquee" aria-label="Latest headlines">
+    <div class="ticker">
+      <span>BREAKING: Coffee refuses to walk past the neighbor's cat, again</span>
+      <span>Luna caught stealing the good blanket, sources confirm</span>
+      <span>Exclusive: the brush that finally survived bath day</span>
+      <span>Coffee demands a second breakfast, negotiations ongoing</span>
+      <span>BREAKING: Coffee refuses to walk past the neighbor's cat, again</span>
+      <span>Luna caught stealing the good blanket, sources confirm</span>
+      <span>Exclusive: the brush that finally survived bath day</span>
+      <span>Coffee demands a second breakfast, negotiations ongoing</span>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="stamp">Exclusive</div>
+    <h2>Two shih tzus. Strong opinions. The stuff they'd stake their reputation on.</h2>
+    <p class="lede">Every day is a little bit of a scandal in this house. Here's what actually earns Luna &amp; Coffee's approval &mdash; the gear, treats, and grooming stuff that made the cut.</p>
+
+    <div class="duo">
+      <div class="pup">
+        <div class="pup-frame">
+          <svg viewBox="0 0 160 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="80" cy="130" rx="55" ry="10" fill="rgba(43,27,20,0.10)"/>
+            <path d="M40 60 Q30 20 55 15 Q60 5 75 15 Q85 5 95 18 Q115 15 108 55 Q120 60 115 85 Q118 115 80 122 Q42 115 45 85 Q38 78 40 60 Z" fill="var(--luna)" stroke="var(--text-dark)" stroke-width="2.5"/>
+            <ellipse cx="58" cy="70" rx="6" ry="7" fill="var(--text-dark)"/>
+            <ellipse cx="102" cy="70" rx="6" ry="7" fill="var(--text-dark)"/>
+            <ellipse cx="80" cy="86" rx="7" ry="5" fill="var(--text-dark)"/>
+            <path d="M73 92 Q80 98 87 92" stroke="var(--text-dark)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M48 30 Q35 45 42 68" stroke="var(--text-dark)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M112 32 Q125 47 118 70" stroke="var(--text-dark)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pup-name">Luna</div>
+        <div class="pup-role">The Diva</div>
+      </div>
+
+      <div class="pup">
+        <div class="pup-frame">
+          <svg viewBox="0 0 160 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="80" cy="130" rx="55" ry="10" fill="rgba(43,27,20,0.10)"/>
+            <path d="M40 60 Q30 20 55 15 Q60 5 75 15 Q85 5 95 18 Q115 15 108 55 Q120 60 115 85 Q118 115 80 122 Q42 115 45 85 Q38 78 40 60 Z" fill="var(--coffee)" stroke="var(--text-dark)" stroke-width="2.5"/>
+            <ellipse cx="58" cy="70" rx="6" ry="7" fill="var(--text-dark)"/>
+            <ellipse cx="102" cy="70" rx="6" ry="7" fill="var(--text-dark)"/>
+            <ellipse cx="80" cy="86" rx="7" ry="5" fill="var(--luna)"/>
+            <path d="M73 92 Q80 98 87 92" stroke="var(--text-dark)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M48 30 Q35 45 42 68" stroke="var(--text-dark)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M112 32 Q125 47 118 70" stroke="var(--text-dark)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pup-name">Coffee</div>
+        <div class="pup-role">The Menace</div>
+      </div>
+    </div>
+
+    <a class="ig-btn" href="https://www.instagram.com/shihtzudramacompany" target="_blank" rel="noopener">
+      Follow @shihtzudramacompany
+    </a>
+  </section>
+
+  <section class="picks" id="picks">
+    <div class="section-head">
+      <div class="kicker">As Seen In Our Stories</div>
+      <h2>Luna &amp; Coffee's Picks</h2>
+      <p>Tap through to Amazon &mdash; same stuff we actually use.</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <span class="card-tag">Grooming</span>
+        <div class="card-body">
+          <h3>Slicker Brush</h3>
+          <p>Gets through the coat without the yelping. Daily use, minimal drama.</p>
+          <a class="buy" href="https://www.amazon.com/dp/REPLACE-ASIN?tag=YOUR-AFFILIATE-TAG" target="_blank" rel="noopener sponsored">Shop on Amazon</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Bedtime</span>
+        <div class="card-body">
+          <h3>Donut Cuddler Bed</h3>
+          <p>The one blanket-stealing incident happened right here. Worth it.</p>
+          <a class="buy" href="https://www.amazon.com/dp/REPLACE-ASIN?tag=YOUR-AFFILIATE-TAG" target="_blank" rel="noopener sponsored">Shop on Amazon</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Treats</span>
+        <div class="card-body">
+          <h3>Freeze-Dried Training Treats</h3>
+          <p>Coffee's second-breakfast negotiations, resolved. Small, low mess.</p>
+          <a class="buy" href="https://www.amazon.com/dp/REPLACE-ASIN?tag=YOUR-AFFILIATE-TAG" target="_blank" rel="noopener sponsored">Shop on Amazon</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Walks</span>
+        <div class="card-body">
+          <h3>No-Pull Harness</h3>
+          <p>For the days Coffee spots the neighbor's cat mid-walk.</p>
+          <a class="buy" href="https://www.amazon.com/dp/REPLACE-ASIN?tag=YOUR-AFFILIATE-TAG" target="_blank" rel="noopener sponsored">Shop on Amazon</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Bath Day</span>
+        <div class="card-body">
+          <h3>Tear-Free Puppy Shampoo</h3>
+          <p>Survived bath day with zero complaints. That's the whole review.</p>
+          <a class="buy" href="https://www.amazon.com/dp/REPLACE-ASIN?tag=YOUR-AFFILIATE-TAG" target="_blank" rel="noopener sponsored">Shop on Amazon</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Playtime</span>
+        <div class="card-body">
+          <h3>Squeaky Plush Toy</h3>
+          <p>Currently undefeated. Luna has claimed it as her own.</p>
+          <a class="buy" href="https://www.amazon.com/dp/REPLACE-ASIN?tag=YOUR-AFFILIATE-TAG" target="_blank" rel="noopener sponsored">Shop on Amazon</a>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="disclosure-note">As an Amazon Associate, Shih Tzu Drama Company earns from qualifying purchases. Links above may earn a small commission at no extra cost to you.</p>
+  </section>
+
+  <div class="cta-banner">
+    <h2>More Drama, Daily</h2>
+    <p>New stories, new scandals, new products worth the hype.</p>
+    <a class="ig-btn" href="https://www.instagram.com/shihtzudramacompany" target="_blank" rel="noopener">
+      @shihtzudramacompany on Instagram
+    </a>
+  </div>
+
+  <footer>
+    &copy; <span id="year"></span> The Shih Tzu Drama Company &mdash; Luna &amp; Coffee
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
